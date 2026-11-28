@@ -4,7 +4,7 @@ import { astrologyTopics, astrologyTopicLabel } from '../data/astrologyTopics';
 import { astrologyNameIcon, astrologyBirthDate, astrologyBirthTime } from '../lib/astrologyMessage';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import paymentQr from '../assets/kkc-payment-qr.jpeg';
+import paymentQr from '../assets/kkc-payment-qr.png';
 import './AstrologyBooking.css';
 
 const plans = [{ minutes: 10, amount: 999 }, { minutes: 20, amount: 1500 }];
@@ -77,9 +77,9 @@ export default function AstrologyBooking() {
       <h4>Consultation fee: ₹{plan.amount.toLocaleString('en-IN')}</h4>
       <p>{plan.minutes}-minute personal call</p>
       <p>Confirm availability with KKC before paying. Scan the QR or use a UPI app.</p>
-      <img src={paymentQr} alt="KKC payment QR for Kompella Krishna Chaitanya" />
-      <p>Payee: Kompella Krishna Chaitanya<br />UPI: 7981041123@axl</p>
-      <a className="secondary-btn" href={'upi://pay?pa=7981041123%40axl&pn=Kompella%20Krishna%20Chaitanya&am=' + plan.amount + '&cu=INR&tn=' + encodeURIComponent('KKC astrology ' + plan.minutes + ' minute call')}>Pay ₹{plan.amount.toLocaleString('en-IN')} using UPI</a>
+      <img src={paymentQr} alt="KKC UPI payment QR – Krishna Vinay Kalaga" width={240} height={240} />
+      <p>Payee: Krishna Vinay Kalaga<br />UPI ID: krishnavinay575@ybl</p>
+      <a className="secondary-btn" href={'upi://pay?pa=krishnavinay575%40ybl&pn=Krishna%20Vinay%20Kalaga&am=' + plan.amount + '&cu=INR&tn=' + encodeURIComponent('KKC astrology ' + plan.minutes + ' minute call')}>Pay ₹{plan.amount.toLocaleString('en-IN')} using UPI</a>
       <p className="astrology-note">Opening a UPI app does not confirm payment. Share your transaction reference or screenshot with KKC for verification.</p>
     </aside></div>
   </section>;
