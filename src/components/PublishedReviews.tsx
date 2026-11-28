@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getPublishedReviews } from '../lib/astrologyTracking';
 import type { PublishedReview } from '../lib/astrologyTracking';
 import './CustomerReviews.css';
+import ReviewShare from './ReviewShare';
 
 export default function PublishedReviews() {
   const section = useRef<HTMLElement>(null);
@@ -26,12 +27,12 @@ export default function PublishedReviews() {
     <p className="eyebrow">Customer Experiences</p>
     <h2>Feedback from our customers</h2>
     <p>Shared with customer permission and reviewed by KKC.</p>
+    <ReviewShare />
     {status === 'loading' && <p role="status">Loading customer experiences…</p>}
     {status === 'error' && <div role="status"><p>Customer experiences could not be loaded right now.</p><button type="button" className="primary-btn" onClick={() => setAttempt(value => value + 1)}>Try again</button></div>}
     {status === 'ready' && (reviews.length ? <div className="published-review-grid">{reviews.map((review, index) => <article className="published-review-card" key={index}>
       <p className="published-review-stars" aria-label={review.rating + ' out of 5 stars'}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</p>
       <blockquote>{review.comment}</blockquote><p className="published-review-name">{review.name}</p>
     </article>)}</div> : <p>Customer experiences will appear here once approved by KKC.</p>)}
-    <a href="#customer-review" className="published-review-link">Had a consultation? Share your feedback →</a>
   </section>;
 }

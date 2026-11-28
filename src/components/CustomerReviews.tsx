@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { saveCustomerReview } from '../lib/astrologyTracking';
 import './CustomerReviews.css';
+import ReviewShare from './ReviewShare';
 
 export default function CustomerReviews() {
   const [rating, setRating] = useState(0);
@@ -26,8 +27,8 @@ export default function CustomerReviews() {
   return <section id="customer-review" className="customer-reviews">
     <p className="eyebrow">Your experience matters / మీ అభిప్రాయం</p>
     <h2>How was your KKC consultation?</h2>
-    <p>After your consultation, share honest feedback with the KKC team.</p>
-    {reference ? <div role="status"><h3>Thank you for your feedback.</h3><p>Your review is saved: <strong>{reference}</strong>.</p><p>KKC will read it privately. Public display requires your permission and KKC approval.</p></div> :
+    <p>After your consultation, share honest feedback with the KKC team. <span lang="te">సంప్రదింపు తర్వాత మీ నిజాయితీ అభిప్రాయం తెలియజేయండి – 1 నిమిషం చాలు.</span></p>
+    {reference ? <div role="status"><h3>Thank you for your feedback.</h3><p>Your review is saved: <strong>{reference}</strong>.</p><p>KKC will read it privately. Public display requires your permission and KKC approval.</p><p>Know someone else who consulted KKC? Share this link with them:</p><ReviewShare showWrite={false} /></div> :
       <form onSubmit={submit}>
         <fieldset disabled={busy}>
           <legend>Your rating (required)</legend>

@@ -22,3 +22,6 @@
 .published-review-card blockquote { margin: 16px 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; color: #eee; }
 .published-review-name { font-weight: 700; color: #fff; }
 .published-review-link { display: inline-block; padding: 12px 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.review-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 18px; }
+.review-share .secondary-btn { cursor: pointer; font: inherit; font-weight: 800; }
+.review-share-url { color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
