@@ -8,10 +8,12 @@ import EventSeoLinks from './EventSeoLinks';
 import PlanetOrbit from './PlanetOrbit';
 import VideoGallery from './VideoGallery';
 import ExpandablePanel from './ExpandablePanel';
+import Stotras from './Stotras';
 
-type Section = 'events' | 'astrology' | 'reviews';
+type Section = 'events' | 'astrology' | 'reviews' | 'stotras';
 function sectionFromHash(): Section {
   const hash = location.hash;
+  if (hash === '#stotras' || hash.startsWith('#sri-')) return 'stotras';
   if (['#customer-experiences', '#customer-review'].includes(hash)) return 'reviews';
   if (['#astrology-booking', '#astrology-topics', '#services', '#astrology-services', '#planets'].includes(hash)) return 'astrology';
   return 'events';
@@ -37,7 +39,8 @@ export default function PageSections() {
   const links: { id: Section; title: string; hash: string }[] = [
     { id: 'events', title: 'Events & programmes', hash: '#events' },
     { id: 'astrology', title: 'Astrology consultation', hash: '#astrology-services' },
-    { id: 'reviews', title: 'Customer reviews', hash: '#customer-experiences' }
+    { id: 'reviews', title: 'Customer reviews', hash: '#customer-experiences' },
+    { id: 'stotras', title: 'Stotras · Free PDF', hash: '#stotras' }
   ];
   return <div className="page-workspace section-wrap">
     <nav className="page-section-nav" aria-label="Explore KKC">
@@ -56,6 +59,9 @@ export default function PageSections() {
     <div className="page-panel" hidden={active !== 'reviews'}>
       <PublishedReviews />
       <ExpandablePanel title="Share feedback after your consultation" targets={['customer-review']}><CustomerReviews /></ExpandablePanel>
+    </div>
+    <div className="page-panel" hidden={active !== 'stotras'}>
+      <Stotras />
     </div>
   </div>;
 }

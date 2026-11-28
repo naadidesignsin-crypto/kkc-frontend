@@ -1,0 +1,53 @@
+.stotra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.stotra-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.stotra-icon {
+  font-size: 30px;
+}
+
+.stotra-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--gold-light);
+}
+
+.stotra-en {
+  margin: 0;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stotra-desc {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.stotra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.stotra-meta {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--gold-deep);
+}

@@ -5,6 +5,7 @@ const navItems = [
   { label: 'Events', href: '#events' },
   { label: 'Astrology', href: '#astrology-booking' },
   { label: 'Reviews', href: '#customer-experiences' },
+  { label: 'Stotras', href: '#stotras' },
   { label: 'Donation', href: '#donation' },
   { label: 'Contact Us', href: '#contact' },
 ];
