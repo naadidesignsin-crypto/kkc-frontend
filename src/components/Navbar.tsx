@@ -4,6 +4,7 @@ import logo from '../assets/kkc-logo.png';
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Events', href: '#events' },
+  { label: 'Videos', href: '#videos' },
   { label: 'Astrology', href: '#astrology-booking' },
   { label: 'Reviews', href: '#customer-experiences' },
   { label: 'Stotras', href: '#stotras' },

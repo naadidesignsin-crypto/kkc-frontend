@@ -3,6 +3,7 @@ import './Contact.css';
 
 const quickLinks = [
   { label: 'Events & programmes', href: '#events' },
+  { label: 'Videos · YouTube', href: '#videos' },
   { label: 'Astrology consultation', href: '#astrology-booking' },
   { label: 'Customer reviews', href: '#customer-experiences' },
   { label: 'Write a review', href: '#customer-review' },

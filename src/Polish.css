@@ -7,7 +7,7 @@ html { scroll-padding-top: 96px; }
 .app-shell .navbar .nav-links .nav-link.nav-cta:hover, .app-shell .navbar .nav-links .nav-link.nav-cta:focus-visible { background: #fff; color: #000; }
 .nav-toggle { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .app-shell .navbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; flex-direction: row; padding-top: 10px; padding-bottom: 10px; }
   .app-shell .navbar .brand { min-width: 0; }
   .app-shell .navbar .nav-links { grid-column: 1 / -1; }
