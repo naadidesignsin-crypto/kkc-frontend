@@ -1,0 +1,43 @@
+/* Final polish layer: loaded last so it wins over older overrides in index.css. */
+html { scroll-padding-top: 96px; }
+
+/* Header: solid dark bar (the old transparent blur smeared the white tab behind the logo). */
+.app-shell .navbar { background: rgba(4, 4, 4, .92); border-bottom: 1px solid #1f1f1f; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.app-shell .navbar .nav-links .nav-link.nav-cta { margin-left: 8px; padding: 9px 18px; border-radius: 999px; background: #f2f2f2; color: #0b0b0b; font-weight: 700; }
+.app-shell .navbar .nav-links .nav-link.nav-cta:hover, .app-shell .navbar .nav-links .nav-link.nav-cta:focus-visible { background: #fff; color: #000; }
+.nav-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .app-shell .navbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; flex-direction: row; padding-top: 10px; padding-bottom: 10px; }
+  .app-shell .navbar .brand { min-width: 0; }
+  .app-shell .navbar .nav-links { grid-column: 1 / -1; }
+  .app-shell .navbar .brand-logo { width: 42px; height: 42px; }
+  .app-shell .navbar .brand-text { font-size: 13px; }
+  .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0 12px; border: 1px solid #3a3a3a; border-radius: 12px; background: #111; cursor: pointer; }
+  .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: #f2f2f2; transition: transform .2s, opacity .2s; }
+  .navbar--open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar--open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .navbar--open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .app-shell .navbar .nav-links { display: none; flex-basis: 100%; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; margin: 10px 0 4px; padding: 8px 0 0; border-top: 1px solid #222; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+  .app-shell .navbar.navbar--open .nav-links { display: flex; }
+  .app-shell .navbar .nav-links .nav-link { justify-content: flex-start; width: 100%; min-height: 46px; padding: 10px 6px; font-size: 16px; border-radius: 10px; }
+  .app-shell .navbar .nav-links .nav-link.nav-cta { justify-content: center; margin: 8px 0 0; }
+}
+
+/* Section tabs: one line each, swipeable on phones instead of wrapping into two lines. */
+@media (max-width: 700px) {
+  .page-section-nav { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; gap: 8px; padding-bottom: 10px; margin-left: -2px; margin-right: -2px; }
+  .page-section-nav::-webkit-scrollbar { display: none; }
+  .page-section-nav a { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 10px 16px; font-size: 14px; border: 1px solid #333; border-radius: 999px; scroll-snap-align: start; }
+  .page-section-nav a[aria-current] { border-color: #eee; }
+}
+
+/* Floating Chat / WhatsApp: compact round buttons on phones so they do not cover content. */
+@media (max-width: 700px) {
+  .app-shell .whatsapp-panel, .app-shell .chatbot-launcher { width: 52px; height: 52px; min-width: 0; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; right: 14px; }
+  .app-shell .whatsapp-panel span, .app-shell .chatbot-launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .app-shell .whatsapp-panel { bottom: 16px; }
+  .app-shell .chatbot-launcher { bottom: 78px; }
+  .app-shell .whatsapp-panel svg, .app-shell .chatbot-launcher svg { width: 24px; height: 24px; margin: 0; }
+}

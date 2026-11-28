@@ -38,7 +38,7 @@ export const karthikaMainContent: string[] = [
 
 export const karthikaPosters = [
   {
-    id: 'main', title: 'Main poster', teluguTitle: 'కార్తీక మాసం',
+    id: 'main', title: 'Karthika Masam Mahotsavalu', teluguTitle: 'కార్తీక మాసం',
     image: mainPoster, timing: 'కార్తీక మాస మహోత్సవాలు · KKC', dates: [] as string[],
     alt: 'KKC Karthika Masam 2026 main invitation: daily Abhishekam, four Mondays Maha Lingarchana, Purusha Suktam Homams and Amavasya Rudra Homam with Maha Poornahuti. The complete Telugu programme is typeset on screen.',
   },

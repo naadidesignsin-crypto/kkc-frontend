@@ -36,6 +36,12 @@ export default function PageSections() {
     window.addEventListener('hashchange', sync);
     return () => { clearTimeout(timer); window.removeEventListener('hashchange', sync); };
   }, []);
+  useEffect(() => {
+    // Keep the open tab visible in the swipeable tab row on phones.
+    const nav = document.querySelector<HTMLElement>('.page-section-nav');
+    const tab = nav?.querySelector<HTMLElement>('[aria-current]');
+    if (nav && tab && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = tab.offsetLeft - nav.offsetLeft - 8;
+  }, [active]);
   const links: { id: Section; title: string; hash: string }[] = [
     { id: 'events', title: 'Events & programmes', hash: '#events' },
     { id: 'astrology', title: 'Astrology consultation', hash: '#astrology-services' },

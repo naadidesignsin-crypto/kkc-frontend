@@ -10,6 +10,7 @@ import ChatBot from "./components/ChatBot";
 import EventRegistration from './components/EventRegistration';
 import PageSections from './components/PageSections';
 import './PageLayout.css';
+import './Polish.css';
 function App() {
   if (isAndroidApp) return <AndroidApp />;
   return (
