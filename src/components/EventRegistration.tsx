@@ -25,7 +25,7 @@ const googleFormUrl = configuredWebApp ? null : getGoogleRegistrationUrl(configu
 const sharedRegistrationConfigured = !!(configuredWebApp || configuredForm);
 
 export default function EventRegistration({ presentation = 'website', onRegister }: { presentation?: 'website' | 'app' | 'notice'; onRegister?: () => void } = {}) {
-  const [open, setOpen] = useState(() => registrationRequested || invitationRequested || getKarthikaStatus() !== 'Completed' || ['/telugu', '/english'].includes(window.location.pathname));
+  const [open, setOpen] = useState(() => registrationRequested || invitationRequested || ['/telugu', '/english'].includes(window.location.pathname));
   const [showPosters, setShowPosters] = useState(!registrationRequested);
   const [posterIndex, setPosterIndex] = useState(0);
   const [eventStatus, setEventStatus] = useState(getKarthikaStatus);
