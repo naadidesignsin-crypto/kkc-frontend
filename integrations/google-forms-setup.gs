@@ -392,7 +392,7 @@
         'Registration reference: ' + record.reference,
         environment === 'local' ? 'Test acknowledgement only. No payment has been verified.' : 'Payment is awaiting manual verification by the KKC team.',
         'Venues: ' + kkcVenueSummary_(),
-        'For assistance: 7981041123'
+        'For assistance: +91 63020 38162'
       ];
       return 'https://wa.me/91' + record.phone + '?text=' + encodeURIComponent(lines.join('\n'));
     }

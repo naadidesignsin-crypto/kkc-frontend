@@ -228,7 +228,7 @@ export default function EventRegistration({ presentation = 'website', onRegister
           <footer className="karthika-poster-actions">
             <button className="primary-btn" type="button" onClick={beginRegistration}>Register / నమోదు ↗</button>
             <button className="registration-later" type="button" onClick={() => { dismiss(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Go to homepage / హోమ్ పేజీ</button>
-          <a className="registration-later" href="https://wa.me/917981041123?text=Hello%20KKC%2C%20please%20help%20me%20register%20for%20Margashirsha%20Masam." target="_blank" rel="noopener noreferrer">Need help? WhatsApp KKC / సహాయం</a></footer>
+          <a className="registration-later" href="https://wa.me/916302038162?text=Hello%20KKC%2C%20please%20help%20me%20register%20for%20Margashirsha%20Masam." target="_blank" rel="noopener noreferrer">Need help? WhatsApp KKC / సహాయం</a></footer>
         </> : sharedRegistrationConfigured ? <>
           {!webAppUrl && details}
           {webAppUrl ? <div className="registration-embedded">
