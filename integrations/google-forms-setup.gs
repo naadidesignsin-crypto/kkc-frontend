@@ -1,34 +1,34 @@
     /**
      * Paste into Extensions > Apps Script in a new, private Google Sheet.
-     * In separate new Sheets, run setupLocalKarthikaRegistration or setupProductionKarthikaRegistration.
+     * In separate new Sheets, run setupLocalMargashiraRegistration or setupProductionMargashiraRegistration.
      * Reopening the Sheet adds the KKC Registrations menu.
      */
     function onOpen() {
       SpreadsheetApp.getUi().createMenu('KKC Registrations')
-        .addItem('Create / show _local test form', 'setupLocalKarthikaRegistration')
-        .addItem('Create / show _prod live form', 'setupProductionKarthikaRegistration')
-        .addItem('Export registrations to PDF', 'exportKarthikaRegistrationsPdf')
+        .addItem('Create / show _local test form', 'setupLocalMargashiraRegistration')
+        .addItem('Create / show _prod live form', 'setupProductionMargashiraRegistration')
+        .addItem('Export registrations to PDF', 'exportMargashiraRegistrationsPdf')
         .addItem('Refresh WhatsApp thank-you links', 'refreshKkcWhatsAppThankYous')
         .addToUi();
     }
 
-    function setupLocalKarthikaRegistration() {
-      setupKarthikaRegistrationForEnvironment_('local');
+    function setupLocalMargashiraRegistration() {
+      setupMargashiraRegistrationForEnvironment_('local');
     }
 
-    function setupProductionKarthikaRegistration() {
-      setupKarthikaRegistrationForEnvironment_('prod');
+    function setupProductionMargashiraRegistration() {
+      setupMargashiraRegistrationForEnvironment_('prod');
     }
 
     // Retain the original entry point for sheets already named with a suffix.
-    function setupKarthikaRegistration() {
+    function setupMargashiraRegistration() {
       const sheet = SpreadsheetApp.getActiveSpreadsheet();
       const match = sheet && sheet.getName().match(/_(local|prod)$/);
-      if (!match) throw new Error('Choose setupLocalKarthikaRegistration or setupProductionKarthikaRegistration.');
-      setupKarthikaRegistrationForEnvironment_(match[1]);
+      if (!match) throw new Error('Choose setupLocalMargashiraRegistration or setupProductionMargashiraRegistration.');
+      setupMargashiraRegistrationForEnvironment_(match[1]);
     }
 
-    function setupKarthikaRegistrationForEnvironment_(environment) {
+    function setupMargashiraRegistrationForEnvironment_(environment) {
       assertKkcOrganiser_();
       if (environment !== 'local' && environment !== 'prod') throw new Error('Invalid environment.');
       const sheet = SpreadsheetApp.getActiveSpreadsheet();
@@ -38,8 +38,8 @@
       if (savedEnvironment && savedEnvironment !== environment) {
         throw new Error('This Sheet is already used for _' + savedEnvironment + '. Create a separate new Sheet for _' + environment + '.');
       }
-      const sheetName = 'KKC_Karthika_Masam_' + environment;
-      const formName = 'KKC - Karthika Masam Registration_' + environment;
+      const sheetName = 'KKC_Margashira_Masam_' + environment;
+      const formName = 'KKC - Margashirsha Masam Registration_' + environment;
       const savedId = properties.getProperty('KKC_FORM_ID');
       if (savedId) {
         const existing = FormApp.openById(savedId);
@@ -63,7 +63,7 @@
       // Store immediately so rerunning after an interruption never creates duplicate forms.
       properties.setProperty('KKC_FORM_ID', form.getId());
       if (form.supportsAdvancedResponderPermissions()) form.setPublished(false);
-      form.setDescription((environment === 'local' ? 'TEST REGISTRATIONS ONLY. ' : '') + 'Register for the KKC Karthika Masam devotional gathering. 16 November–8 December 2026. Venues: Daily Abhishekam / Maha Lingarchana: Plot No. 26, 2nd Floor, Vijaya Lakshmi Villa, Mahadevapuram, Gajularamaram, KPHB. Purusha Suktam / Rudra Homams: Dasa Hanuman and Durga Devi Temple, 119, Chandulal Baradari Colony, Nayeem Gulshan Colony, Ramnas Pura, Hyderabad, Telangana 500053. Gothram, Namam and phone number are required. Email, address and note are optional. Your details are shared with the KKC organising team.');
+      form.setDescription((environment === 'local' ? 'TEST REGISTRATIONS ONLY. ' : '') + 'Register for KKC Margashirsha Masam 2026 – Sri Lakshmi Narayana Aradhana (Purusha Suktam, Sri Suktam and Srinivasa Vidya parayanam). Venues: ' + kkcVenueSummary_() + ' Gothram, Namam and phone number are required. Email, address and note are optional. Your details are shared with the KKC organising team.');
       form.setCollectEmail(false);
       form.setLimitOneResponsePerUser(false);
       form.setPublishingSummary(false);
@@ -79,7 +79,7 @@
       form.addParagraphTextItem().setTitle('Address (optional)').setRequired(false);
       form.addParagraphTextItem().setTitle('Note (optional)').setRequired(false);
       ensureKkcPaymentFields_(form);
-      form.setConfirmationMessage(environment === 'local' ? 'Test registration received in the _local Sheet. This is not a live event registration.' : 'Thank you. Your Karthika Masam registration has been received by KKC.');
+      form.setConfirmationMessage(environment === 'local' ? 'Test registration received in the _local Sheet. This is not a live event registration.' : 'Thank you. Your Margashirsha Masam registration has been received by KKC.');
       form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
       if (form.supportsAdvancedResponderPermissions()) form.setPublished(true);
       else form.setAcceptingResponses(true);
@@ -98,7 +98,7 @@
       SpreadsheetApp.getUi().alert('Form created. Copy the responder link from the KKC Setup tab. Test it in a signed-out browser before linking it to the website.\n\n' + form.getPublishedUrl());
     }
 
-    function exportKarthikaRegistrationsPdf() {
+    function exportMargashiraRegistrationsPdf() {
       assertKkcOrganiser_();
       const properties = PropertiesService.getDocumentProperties();
       const formId = properties.getProperty('KKC_FORM_ID');
@@ -111,10 +111,10 @@
       }
       const timestamp = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH-mm');
       const environment = properties.getProperty('KKC_ENVIRONMENT') || 'legacy';
-      const title = 'KKC - Karthika Masam Registrations_' + environment + ' - ' + timestamp;
+      const title = 'KKC - Margashirsha Masam Registrations_' + environment + ' - ' + timestamp;
       const doc = DocumentApp.create(title);
       const body = doc.getBody();
-      body.appendParagraph('KKC - Karthika Masam').setHeading(DocumentApp.ParagraphHeading.HEADING1);
+      body.appendParagraph('KKC - Margashirsha Masam').setHeading(DocumentApp.ParagraphHeading.HEADING1);
       body.appendParagraph('Environment: _' + environment + ' | Total registrations: ' + responses.length);
       body.appendParagraph('Generated: ' + timestamp + ' IST');
       body.setPageWidth(842).setPageHeight(595);
@@ -148,7 +148,7 @@
       const form = FormApp.openById(formId);
       if (form.getDestinationId() !== sheet.getId()) throw new Error('The form belongs to a different Sheet.');
       ensureKkcPaymentFields_(form);
-      form.setDescription('KKC Karthika Masam 2026. Venues: ' + kkcVenueSummary_() + ' Gothram, Namam and phone are required. Email, address and note are optional.');
+      form.setDescription('KKC Margashirsha Masam 2026 – Sri Lakshmi Narayana Aradhana. Venues: ' + kkcVenueSummary_() + ' Gothram, Namam and phone are required. Email, address and note are optional.');
       PropertiesService.getScriptProperties().setProperties({
         KKC_WEBAPP_FORM_ID: formId,
         KKC_WEBAPP_SHEET_ID: sheet.getId(),
@@ -180,7 +180,7 @@
       template.initialSource = typeof source === 'string' && /^[a-zA-Z0-9_-]{1,40}$/.test(source) ? source : 'direct';
       template.initialLanguage = event && event.parameter && event.parameter.lang === 'te' ? 'te' : 'en';
       return template.evaluate()
-        .setTitle('KKC - Karthika Masam Registration')
+        .setTitle('KKC - Margashirsha Masam Registration')
         .addMetaTag('viewport', 'width=device-width, initial-scale=1')
         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
     }
@@ -284,7 +284,7 @@
     }
 
     // Prices are derived here, never accepted from the browser.
-    function kkcDakshinaOptions_() { return [{"id":"full_month_homalu","amount":10116,"en":"Daily Abhishekam, 4 Mondays Maha Lingarchana and 5 days of Homalu","te":"ప్రతిరోజూ అభిషేకం, 4 సోమవారాల మహా లింగార్చన మరియు 5 రోజుల హోమాలు"},{"id":"daily_mondays","amount":5116,"en":"Daily Abhishekam and 4 Mondays Maha Lingarchana","te":"ప్రతిరోజూ అభిషేకం మరియు 4 సోమవారాల మహా లింగార్చన"},{"id":"four_mondays","amount":2116,"en":"Maha Lingarchana on all 4 Mondays only","te":"4 సోమవారాల మహా లింగార్చన మాత్రమే"},{"id":"one_day","amount":516,"en":"Rudrabhishekam for one day","te":"ఒక రోజు రుద్రాభిషేకం"}]; }
+    function kkcDakshinaOptions_() { return [{"id":"full_month_parayanam","amount":5116,"en":"Full Margashirsha Masam – Purusha Suktam, Sri Suktam & Srinivasa Vidya parayanam","te":"మార్గశీర్ష మాసం అంతా – పురుష సూక్తం, శ్రీ సూక్తం, శ్రీనివాస విద్య పారాయణం"},{"id":"thursdays_parayanam","amount":2116,"en":"Margashirsha Thursdays parayanam","te":"మార్గశీర్ష గురువారాల పారాయణం"}]; }
     function ensureKkcDakshinaFields_(form) {
      const paid = form.getItems().find(item => item.getTitle() === "Reported paid amount (INR)");
      (paid ? paid.asTextItem() : form.addTextItem().setTitle("Reported paid amount (INR)")).setRequired(true).setHelpText("Self-reported amount paid for the selected Seva. Not bank-verified.");
@@ -385,7 +385,7 @@
       if (!/^[6-9][0-9]{9}$/.test(record.phone)) return null;
       const lines = [
         environment === 'local' ? 'TEST REGISTRATION — not a live event registration.' : '🙏 Namaste ' + record.name + ' garu,',
-        'Thank you for registering for KKC Karthika Masam 2026.',
+        'Thank you for registering for KKC Margashirsha Masam 2026.',
         'మీ నమోదుకు ధన్యవాదాలు.',
         'Seva: ' + record.seva,
         'Dakshina reported: INR ' + record.amount,
@@ -430,7 +430,7 @@
           response.getItemResponses().forEach(item => values[item.getItem().getTitle()] = String(item.getResponse()));
           kkcAddThankYouRow_(sheet, {
             date: response.getTimestamp(), name: values['Namam / నామం'] || '',
-            phone: values['Phone number'] || '', seva: values['Seva / సేవ'] || 'Karthika Masam registration',
+            phone: values['Phone number'] || '', seva: values['Seva / సేవ'] || 'Margashirsha Masam registration',
             amount: values['Dakshina (INR)'] || '', reference: response.getId()
           }, config.environment, known);
         });
@@ -439,5 +439,5 @@
     }
 
 function kkcVenueSummary_() {
-  return "Daily Abhishekam / Maha Lingarchana: Plot No. 26, 2nd Floor, Vijaya Lakshmi Villa, Mahadevapuram, Gajularamaram, KPHB. Purusha Suktam / Rudra Homams: Dasa Hanuman and Durga Devi Temple, 119, Chandulal Baradari Colony, Nayeem Gulshan Colony, Ramnas Pura, Hyderabad, Telangana 500053.";
+  return "Parayanams: Plot No. 26, 2nd Floor, Vijaya Lakshmi Villa, Mahadevapuram, Gajularamaram, KPHB. Homam: Dasa Hanuman and Durga Devi Temple, 119, Chandulal Baradari Colony, Nayeem Gulshan Colony, Ramnas Pura, Hyderabad, Telangana 500053.";
 }

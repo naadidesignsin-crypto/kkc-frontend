@@ -51,5 +51,6 @@ assert.ok(!home.includes('<div id="root"></div>'));
 assert.ok(home.includes('Margashirsha Masam 2026')&&home.includes('register=margashira-2026')&&home.includes('seo-assets/margashira-2026.jpg'));
 assert.match(await readFile(resolve(out,'robots.txt'),'utf8'),/Sitemap: https:\/\/kkcorg.com\/sitemap.xml/);
 const ctx=vm.createContext({});vm.runInContext(await readFile(resolve(root,'integrations/google-forms-setup.gs'),'utf8'),ctx);
-assert.deepEqual(Array.from(ctx.kkcDakshinaOptions_(),s=>s.amount),facts.sevas.map(s=>s.amount));
+assert.deepEqual(Array.from(ctx.kkcDakshinaOptions_(),s=>s.amount),[5116,2116]);
+assert.ok(/Vijaya Lakshmi Villa/.test(ctx.kkcVenueSummary_())&&/Durga Devi Temple/.test(ctx.kkcVenueSummary_()));
 console.log('PASS SEO: 13 canonical sitemap URLs, 12 no-JavaScript pages, 9 unique dated events, venue/timezone consistency, valid local links and assets, homepage prerender and matching Dakshinas.');

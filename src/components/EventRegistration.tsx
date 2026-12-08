@@ -1,6 +1,6 @@
 import { isLocalRegistration } from '../lib/mobile';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { karthikaEvent as event, getKarthikaStatus, karthikaPosters } from '../data/karthikaEvent';
+import { karthikaEvent as event, getKarthikaStatus, karthikaPosters, karthikaVenues } from '../data/karthikaEvent';
 import KarthikaPosters from './KarthikaPosters';
 import { readRegistrations, saveRegistration, createRegistrationWorkbook, type Registration } from '../lib/registrations';
 import { printRegistrations } from '../lib/registrationPdf';
@@ -163,6 +163,7 @@ export default function EventRegistration({ presentation = 'website', onRegister
   const details = <dl className="karthika-details">
     <div><dt>When</dt><dd>{event.date} · <span lang="te">మార్గశీర్ష మాసం</span></dd></div>
     <div><dt>Parayanam</dt><dd lang="te">పురుష సూక్తం · శ్రీ సూక్తం · శ్రీనివాస విద్య</dd></div>
+    <div><dt>Venues</dt><dd><p><strong>Parayanams / పారాయణాలు</strong><br/><a href={karthikaVenues.lingarchana.mapUrl} target="_blank" rel="noopener noreferrer">{karthikaVenues.lingarchana.address} ↗</a></p><p><strong>Homam / హోమం</strong><br/><a href={karthikaVenues.homam.mapUrl} target="_blank" rel="noopener noreferrer">{karthikaVenues.homam.address} ↗</a></p></dd></div>
     <div><dt>Contact</dt><dd><a href="tel:+916302038162">+91 63020 38162</a> · <a href="https://ig.me/m/Events_kkc" target="_blank" rel="noopener noreferrer">Instagram @Events_kkc</a></dd></div>
   </dl>;
 
