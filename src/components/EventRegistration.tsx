@@ -8,8 +8,10 @@ import { getGoogleRegistrationUrl, getRegistrationWebAppUrl, selectRegistrationF
 
 const empty = { gothram: '', fullName: '', mobile: '', email: '', address: '', note: '' };
 const noticeKey = 'kkc.margashira-notice.v1';
-const programmeLinks = ['karthika-2026', 'margashira-2026'];
-const registrationRequested = programmeLinks.includes(new URLSearchParams(window.location.search).get('register') ?? '') || window.location.hash === '#karthika-registration';
+const programmeLinks = ['karthika-2026', 'margashira-2026', 'margashirsha-2026'];
+// Old shared links (#karthika-registration) still open the current registration.
+const registrationHashes = ['#margashirsha-registration', '#karthika-registration'];
+const registrationRequested = programmeLinks.includes(new URLSearchParams(window.location.search).get('register') ?? '') || registrationHashes.includes(window.location.hash);
 const invitationRequested = programmeLinks.includes(new URLSearchParams(window.location.search).get('invite') ?? '');
 const configuredForm = selectRegistrationFormUrl(isLocalRegistration, {
   local: import.meta.env.VITE_REGISTRATION_FORM_URL_LOCAL,
@@ -52,7 +54,11 @@ export default function EventRegistration({ presentation = 'website', onRegister
   }
 
   useEffect(() => {
-    const registerFromLink = () => { if (location.hash === "#karthika-registration") beginRegistration(); };
+    const registerFromLink = () => {
+      if (!registrationHashes.includes(location.hash)) return;
+      if (location.hash !== '#margashirsha-registration') history.replaceState(null, '', location.pathname + location.search + '#margashirsha-registration');
+      beginRegistration();
+    };
     registerFromLink();
     window.addEventListener("hashchange", registerFromLink);
     return () => window.removeEventListener("hashchange", registerFromLink);
@@ -167,7 +173,7 @@ export default function EventRegistration({ presentation = 'website', onRegister
     <div><dt>Contact</dt><dd><a href="tel:+916302038162">+91 63020 38162</a> · <a href="https://ig.me/m/Events_kkc" target="_blank" rel="noopener noreferrer">Instagram @Events_kkc</a></dd></div>
   </dl>;
 
-  return <section className={presentation === "website" ? "karthika-section section-wrap" : "karthika-section--" + presentation} id="karthika-registration" aria-labelledby={presentation === "website" ? "karthika-heading" : undefined} aria-label={presentation !== "website" ? "Margashirsha Masam registration" : undefined}>
+  return <section className={presentation === "website" ? "karthika-section section-wrap" : "karthika-section--" + presentation} id="margashirsha-registration" aria-labelledby={presentation === "website" ? "karthika-heading" : undefined} aria-label={presentation !== "website" ? "Margashirsha Masam registration" : undefined}>
     {presentation === "website" && <article className="karthika-feature reveal-card">
       <div className="karthika-emblem" aria-hidden="true">✦</div>
       <div className="karthika-copy">
