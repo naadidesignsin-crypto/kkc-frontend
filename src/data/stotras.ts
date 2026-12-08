@@ -26,6 +26,14 @@ export const stotras: Stotram[] = [
     pages: 3,
   },
   {
+    id: 'keshava-chaturvimsati-namalu',
+    title: 'శ్రీ కేశవాది 24 నామాలు',
+    englishTitle: 'Sri Keshavadi 24 Namalu (24 Govinda Namalu)',
+    description: 'చతుర్వింశతి నామాలు • మార్గశిర మాసంలో రోజుకు 50 సార్లు జపం',
+    pdf: '/stotras/keshava-chaturvimsati-namalu.pdf',
+    pages: 1,
+  },
+  {
     id: 'sri-govinda-namalu',
     title: 'శ్రీ గోవింద నామాలు',
     englishTitle: 'Sri Govinda Namalu',
