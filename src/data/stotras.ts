@@ -17,4 +17,20 @@ export const stotras: Stotram[] = [
     pdf: '/stotras/sri-lakshmi-ashtottara-shatanama-stotram.pdf',
     pages: 2,
   },
+  {
+    id: 'sri-subrahmanya-ashtottara-shatanamavali',
+    title: 'శ్రీ సుబ్రహ్మణ్య అష్టోత్తర శతనామావళిః',
+    englishTitle: 'Sri Subrahmanya Ashtottara Shatanamavali',
+    description: 'శ్రీ సుబ్రహ్మణ్య స్వామి అనుగ్రహం కోసం • 108 నామాలు',
+    pdf: '/stotras/sri-subrahmanya-ashtottara-shatanamavali.pdf',
+    pages: 3,
+  },
+  {
+    id: 'sri-govinda-namalu',
+    title: 'శ్రీ గోవింద నామాలు',
+    englishTitle: 'Sri Govinda Namalu',
+    description: 'శ్రీ వేంకటేశ్వర స్వామి అనుగ్రహం కోసం • 27 నామ శ్లోకాలు',
+    pdf: '/stotras/sri-govinda-namalu.pdf',
+    pages: 3,
+  },
 ];
