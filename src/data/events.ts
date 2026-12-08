@@ -32,13 +32,13 @@ const gauSeva: KkcEvent = {
 };
 
 export const ongoingEvent: KkcEvent = getKarthikaStatus() !== 'Completed' ? {
-  id: 5, title: karthikaEvent.title, subtitle: getKarthikaStatus() + ' · Karthika Masam',
+  id: 5, title: karthikaEvent.title, subtitle: getKarthikaStatus() + ' · Margashirsha Masam',
   description: karthikaEvent.description, image: karthikaPosters[0].image,
   mediaType: 'image', donationUrl: '#karthika-registration', contactUrl: '#contact', registrationUrl: '#karthika-registration',
 } : gauSeva;
 
 export const upcomingEvents: KkcEvent[] = [
- ...karthikaPosters.map((poster, index): KkcEvent => ({id: 5 + index, posterId: poster.id, title: poster.title, subtitle: getKarthikaStatus() + ' · Karthika Masam 2026', description: poster.id === 'main' ? karthikaEvent.description : poster.timing + '. ' + poster.dates.join('; ') + '.', image: poster.image, mediaType: 'image', donationUrl: '#contact', contactUrl: '#contact', registrationUrl: '#karthika-registration'})),
+ ...karthikaPosters.map((poster, index): KkcEvent => ({id: 5 + index, posterId: poster.id, title: poster.title, subtitle: getKarthikaStatus() + ' · Margashirsha Masam 2026', description: poster.id === 'main' ? karthikaEvent.description : poster.timing + '. ' + poster.dates.join('; ') + '.', image: poster.image, mediaType: 'image', donationUrl: '#contact', contactUrl: '#contact', registrationUrl: '#karthika-registration'})),
   {
     id: 2,
     title: "Yagna Seva",

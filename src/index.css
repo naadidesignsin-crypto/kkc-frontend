@@ -3016,3 +3016,37 @@ h3,
 @media(max-width:400px){.astrology-topic-card{gap:6px}.astrology-topic-card strong{font-size:15px}.astrology-topic-card span>span{font-size:12px}.astrology-topic-number{display:none}}
 
 .astrology-customer-record{padding:14px;border:1px solid #555;border-radius:12px;background:#111;margin:12px 0}.astrology-customer-record p{font-size:12px;line-height:1.6}.astrology-record-consent{display:flex!important;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6}.astrology-record-consent input{flex:none;margin-top:5px;accent-color:white}.astrology-record-save{display:block;min-height:46px;width:100%;padding:12px;border:1px solid #eee;border-radius:10px;font:inherit;font-size:13px;margin-top:14px}.astrology-record-save:disabled{opacity:.5;cursor:not-allowed}.astrology-record-save:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* Margashirsha Masam 2026 invitation: poster beside selectable Telugu copy (black & white KKC look). */
+.margashira-heading img.karthika-main-logo{flex:0 0 72px;width:72px;height:62px;object-fit:contain;filter:invert(1)}
+.margashira-heading h3{font-family:"Nirmala UI","Gautami",system-ui,sans-serif}
+.margashira-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start;padding-top:22px}
+.margashira-poster{width:100%;height:auto;border:1px solid #4a4a4a;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.margashira-copy{min-width:0;display:flex;flex-direction:column;gap:14px}
+.margashira-label{margin:0;color:#a8a8a8;font-size:15px;font-weight:600}
+.margashira-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.margashira-chips li{border:1px solid #d9d9d9;border-radius:999px;padding:6px 18px 8px;font-size:18px;font-weight:700;color:#f5f5f5}
+.margashira-invitation .margashira-text{margin:0;font-size:20px;line-height:1.95;color:#f2f2f2}
+.margashira-invitation .margashira-lead{margin:0;font-size:18px;line-height:1.8;color:#c9c9c9}
+.margashira-sloka{margin:0;padding:14px 16px;border-top:1px solid #6b6b6b;border-bottom:1px solid #6b6b6b;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);display:flex;flex-direction:column;gap:4px;text-align:center}
+.margashira-sloka span{font-size:20px;line-height:1.8;font-weight:700;color:#fff}
+.margashira-benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.margashira-benefits li{border:1px solid #3d3d3d;border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.7;color:#eeeeee;background:#101010}
+.margashira-benefits li::before{content:'✦';margin-right:8px;color:#bdbdbd;font-size:13px}
+.margashira-closing{margin:2px 0 0;align-self:flex-start;background:#f2f2f2;color:#080808;font-weight:800;font-size:21px;line-height:1.5;padding:6px 22px 8px;border-radius:4px}
+.margashira-contact{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font:600 15px/1.6 system-ui,sans-serif;color:#d6d6d6}
+.margashira-contact a{color:#f5f5f5;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .margashira-body{grid-template-columns:1fr;gap:20px}
+ .margashira-poster{max-width:420px;margin:0 auto}
+ .margashira-heading img.karthika-main-logo{flex-basis:52px;width:52px;height:46px}
+ .margashira-invitation .margashira-text{font-size:19px}
+ .margashira-benefits{grid-template-columns:1fr}
+ .margashira-sloka span{font-size:17.5px}
+}
+.margashira-te-title{display:block;margin-top:6px;font-family:"Nirmala UI","Gautami",system-ui,sans-serif;font-size:.62em;line-height:1.6;color:#e4e4e4}
+@font-face{font-family:"KKC Noto Serif Telugu";src:url("./assets/fonts/noto-serif-telugu-var.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CD5-1CD6,U+1CD8,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+.margashira-invitation,.margashira-invitation .margashira-heading h3,.margashira-te-title{font-family:"KKC Noto Serif Telugu","Noto Serif Telugu","Nirmala UI","Gautami",system-ui,sans-serif}
+.margashira-invitation .margashira-closing{color:#080808;background:#f2f2f2}
+/* While the invitation / registration dialog is open, lift the page layer above the site footer (footer sits outside <main>). */
+.app-shell:has(.registration-backdrop){z-index:200}

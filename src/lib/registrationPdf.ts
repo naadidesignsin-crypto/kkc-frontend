@@ -13,7 +13,7 @@ export function registrationPrintHtml(rows: Registration[]) {
     ['Address', 'address'], ['Note', 'note'],
   ];
   return `<!doctype html><html lang="en"><head><meta charset="UTF-8">
-<title>KKC - Karthika Masam Registrations</title>
+<title>KKC - Margashirsha Masam Registrations</title>
 <style>
 @page{size:A4;margin:16mm}*{box-sizing:border-box}
 body{font:14px/1.6 "Nirmala UI","Noto Sans Telugu",Arial,sans-serif;color:#222;margin:0}
@@ -25,7 +25,7 @@ button{padding:12px 20px;cursor:pointer}.notice{padding:12px;background:#fff5d7}
 </style></head><body>
 <div class="print-controls"><p class="notice">Choose Print, then “Save as PDF” as the destination. These are records saved in this browser only.</p>
 <button id="print-button" type="button">Print / Save as PDF</button></div>
-<h1>KKC · Karthika Masam</h1><p>Registration report · ${rows.length} registrations</p>
+<h1>KKC · Margashirsha Masam</h1><p>Registration report · ${rows.length} registrations</p>
 <p class="meta">Local browser records · Generated ${escapeHtml(new Date().toLocaleString('en-IN'))}</p>
 ${rows.map((row, index) => `<section class="record"><h2>${index + 1}. ${escapeHtml(row.fullName)}</h2>
 <dl>${fields.map(([label, key]) => `<dt>${label}</dt><dd>${escapeHtml(String(row[key] || 'Not provided'))}</dd>`).join('')}</dl>

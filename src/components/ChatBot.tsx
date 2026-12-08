@@ -11,7 +11,7 @@ function ChatBot() {
   const [view, setView] = useState<'chat' | 'astrology' | 'events'>('chat');
   const [input, setInput] = useState('');
   const [query, setQuery] = useState('');
-  const [messages, setMessages] = useState<Message[]>([{ role: 'BOT', text: 'Namaste! Book an astrology call, explore the Karthika Masam programme, or ask about Seva. Choose an option above to begin.' }]);
+  const [messages, setMessages] = useState<Message[]>([{ role: 'BOT', text: 'Namaste! Book an astrology call, explore the Margashirsha Masam programme, or ask about Seva. Choose an option above to begin.' }]);
   const scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const open = (event: Event) => { setQuery((event as CustomEvent<{ query?: string }>).detail?.query || ''); setView('astrology'); setIsOpen(true); };

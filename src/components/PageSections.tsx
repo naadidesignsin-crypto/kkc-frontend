@@ -4,7 +4,6 @@ import DailyEventVideos from './DailyEventVideos';
 import Services from './Services';
 import PublishedReviews from './PublishedReviews';
 import CustomerReviews from './CustomerReviews';
-import EventSeoLinks from './EventSeoLinks';
 import PlanetOrbit from './PlanetOrbit';
 import VideoGallery from './VideoGallery';
 import ExpandablePanel from './ExpandablePanel';
@@ -57,8 +56,7 @@ export default function PageSections() {
     </nav>
     <div className="page-panel" hidden={active !== 'events'}>
       <Events />
-      <ExpandablePanel title="Daily Karthika Masam videos · KKCEvents" targets={['daily-events-videos']}><DailyEventVideos /></ExpandablePanel>
-      <ExpandablePanel title="Programme dates, venues & directions"><EventSeoLinks /></ExpandablePanel>
+      <ExpandablePanel title="Daily event videos · KKCEvents" targets={['daily-events-videos']}><DailyEventVideos /></ExpandablePanel>
       <ExpandablePanel title="Watch KKC event highlights" targets={['event-highlights']}><VideoGallery /></ExpandablePanel>
     </div>
     <div className="page-panel" hidden={active !== 'astrology'}>

@@ -50,7 +50,7 @@ export default function Events() {
             <img
               key={activeEvent.id}
               width={activeEvent.posterId === "main" ? 1440 : 1024}
-              height={activeEvent.posterId === "main" ? 814 : 1536}
+              height={activeEvent.posterId === "main" ? 2560 : 1536}
               decoding="async"
               src={activeEvent.image}
               alt={activeEvent.title}

@@ -21,7 +21,7 @@ export default function DailyEventVideos() {
     return()=>{active=false;observer.disconnect();};
   },[attempt]);
   return <section id="daily-events-videos" className="daily-events-videos" ref={root}>
-    <header className="daily-events-heading"><img src={logo} alt="KKC — Kundalini Kriya Chaitanyam" /><div><p className="eyebrow">KKCEvents</p><h2>Daily Karthika Masam videos</h2><p lang="te">కార్తీక మాస కార్యక్రమాల రోజువారీ వీడియోలు</p></div></header>
+    <header className="daily-events-heading"><img src={logo} alt="KKC — Kundalini Kriya Chaitanyam" /><div><p className="eyebrow">KKCEvents</p><h2>Daily KKC event videos</h2><p lang="te">KKC కార్యక్రమాల రోజువారీ వీడియోలు</p></div></header>
     <div className="daily-events-actions"><a className="secondary-btn" href="https://www.youtube.com/@KKCEventsOfficial" target="_blank" rel="noopener noreferrer">Visit KKCEvents on YouTube ↗</a><button type="button" className="secondary-btn" disabled={state==='loading'} onClick={()=>setAttempt(n=>n+1)}>Refresh videos</button></div>
     {state==='loading'&&<p role="status">Loading daily videos…</p>}
     {state==='error'&&<p role="status">{error} Use Refresh videos to try again, or visit our YouTube channel.</p>}

@@ -1,15 +1,16 @@
 import { isLocalRegistration } from '../lib/mobile';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { karthikaEvent as event, getKarthikaStatus, karthikaPosters, karthikaVenues } from '../data/karthikaEvent';
+import { karthikaEvent as event, getKarthikaStatus, karthikaPosters } from '../data/karthikaEvent';
 import KarthikaPosters from './KarthikaPosters';
 import { readRegistrations, saveRegistration, createRegistrationWorkbook, type Registration } from '../lib/registrations';
 import { printRegistrations } from '../lib/registrationPdf';
 import { getGoogleRegistrationUrl, getRegistrationWebAppUrl, selectRegistrationFormUrl } from '../lib/googleRegistration';
 
 const empty = { gothram: '', fullName: '', mobile: '', email: '', address: '', note: '' };
-const noticeKey = 'kkc.karthika-notice.v1';
-const registrationRequested = new URLSearchParams(window.location.search).get('register') === 'karthika-2026' || window.location.hash === '#karthika-registration';
-const invitationRequested = new URLSearchParams(window.location.search).get('invite') === 'karthika-2026';
+const noticeKey = 'kkc.margashira-notice.v1';
+const programmeLinks = ['karthika-2026', 'margashira-2026'];
+const registrationRequested = programmeLinks.includes(new URLSearchParams(window.location.search).get('register') ?? '') || window.location.hash === '#karthika-registration';
+const invitationRequested = programmeLinks.includes(new URLSearchParams(window.location.search).get('invite') ?? '');
 const configuredForm = selectRegistrationFormUrl(isLocalRegistration, {
   local: import.meta.env.VITE_REGISTRATION_FORM_URL_LOCAL,
   prod: import.meta.env.VITE_REGISTRATION_FORM_URL_PROD,
@@ -140,7 +141,7 @@ export default function EventRegistration({ presentation = 'website', onRegister
       const url = URL.createObjectURL(new Blob([new Uint8Array(buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'kkc-karthika-masam-registrations-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+      link.download = 'kkc-margashira-masam-registrations-' + new Date().toISOString().slice(0, 10) + '.xlsx';
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -160,21 +161,23 @@ export default function EventRegistration({ presentation = 'website', onRegister
   }
 
   const details = <dl className="karthika-details">
-    {(['date', 'time', 'venue'] as const).map(key => <div key={key}><dt>{key}</dt><dd>{key === 'venue' ? <>{(['lingarchana', 'homam'] as const).map(type => <p key={type}><strong>{type === 'lingarchana' ? 'Daily Abhishekam / Maha Lingarchana' : 'Purusha Suktam / Rudra Homams'}</strong><br/><a href={karthikaVenues[type].mapUrl} target="_blank" rel="noopener noreferrer">{karthikaVenues[type].address} ↗</a></p>)}</> : event[key]}</dd></div>)}
+    <div><dt>When</dt><dd>{event.date} · <span lang="te">మార్గశీర్ష మాసం</span></dd></div>
+    <div><dt>Parayanam</dt><dd lang="te">పురుష సూక్తం · శ్రీ సూక్తం · శ్రీనివాస విద్య</dd></div>
+    <div><dt>Contact</dt><dd><a href="tel:+916302038162">+91 63020 38162</a> · <a href="https://ig.me/m/Events_kkc" target="_blank" rel="noopener noreferrer">Instagram @Events_kkc</a></dd></div>
   </dl>;
 
-  return <section className={presentation === "website" ? "karthika-section section-wrap" : "karthika-section--" + presentation} id="karthika-registration" aria-labelledby={presentation === "website" ? "karthika-heading" : undefined} aria-label={presentation !== "website" ? "Karthika Masam registration" : undefined}>
+  return <section className={presentation === "website" ? "karthika-section section-wrap" : "karthika-section--" + presentation} id="karthika-registration" aria-labelledby={presentation === "website" ? "karthika-heading" : undefined} aria-label={presentation !== "website" ? "Margashirsha Masam registration" : undefined}>
     {presentation === "website" && <article className="karthika-feature reveal-card">
       <div className="karthika-emblem" aria-hidden="true">✦</div>
       <div className="karthika-copy">
-        <p className="eyebrow">{eventStatus} · Karthika Masam programme</p>
-        <h2 id="karthika-heading">{event.title}</h2>
+        <p className="eyebrow">{eventStatus} · Margashirsha Masam programme</p>
+        <h2 id="karthika-heading">{event.title}<span className="margashira-te-title" lang="te">{event.teluguTitle}</span></h2>
         <p className="karthika-subtitle">{event.subtitle}</p>
         <p>{event.description}</p>
         {details}
         <KarthikaPosters onExpand={expandPoster} />
         <button className="primary-btn" type="button" onClick={beginRegistration}>
-          Register for Karthika Masam ↗
+          Register for Margashirsha Masam ↗
         </button>
         <p className="registration-demo-note">{webAppUrl
           ? 'Register here. Your details are shared privately with the KKC organising team.'
@@ -224,11 +227,11 @@ export default function EventRegistration({ presentation = 'website', onRegister
           <footer className="karthika-poster-actions">
             <button className="primary-btn" type="button" onClick={beginRegistration}>Register / నమోదు ↗</button>
             <button className="registration-later" type="button" onClick={() => { dismiss(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Go to homepage / హోమ్ పేజీ</button>
-          <a className="registration-later" href="https://wa.me/917981041123?text=Hello%20KKC%2C%20please%20help%20me%20register%20for%20Karthika%20Masam." target="_blank" rel="noopener noreferrer">Need help? WhatsApp KKC / సహాయం</a></footer>
+          <a className="registration-later" href="https://wa.me/917981041123?text=Hello%20KKC%2C%20please%20help%20me%20register%20for%20Margashirsha%20Masam." target="_blank" rel="noopener noreferrer">Need help? WhatsApp KKC / సహాయం</a></footer>
         </> : sharedRegistrationConfigured ? <>
           {!webAppUrl && details}
           {webAppUrl ? <div className="registration-embedded">
-            <iframe src={webAppUrl} title="KKC Karthika Masam registration form" className="registration-webapp-frame" referrerPolicy="strict-origin-when-cross-origin" />
+            <iframe src={webAppUrl} title="KKC Margashirsha Masam registration form" className="registration-webapp-frame" referrerPolicy="strict-origin-when-cross-origin" />
             <a className="registration-new-tab" href={webAppUrl} target="_blank" rel="noopener noreferrer">Open registration in a new tab ↗</a>
           </div> : googleFormUrl ? <div className="registration-online">
             <p>Enter your Gothram, Namam, phone number in our Google Form. Email, address and note are optional.</p>

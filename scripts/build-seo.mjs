@@ -8,7 +8,7 @@ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const token=process.env.GOOGLE_SITE_VERIFICATION?.trim();
 const verification=token?'<meta name="google-site-verification" content="'+escape(token)+'">':'';
 await mkdir(resolve(out,'seo-assets'),{recursive:true});
-const copies=[['src/assets/kkc-logo.png','kkc-logo.png'],['src/assets/events/karthika-masam-main-2026.png','karthika-main.png'],...facts.programmes.map(p=>['src/assets/events/'+p.image,p.image])];
+const copies=[['src/assets/kkc-logo.png','kkc-logo.png'],['src/assets/events/karthika-masam-main-2026.png','karthika-main.png'],['src/assets/events/margashira-og-2026.jpg','margashira-2026.jpg'],...facts.programmes.map(p=>['src/assets/events/'+p.image,p.image])];
 for(const [source,destination]of copies)await copyFile(resolve(root,source),resolve(out,'seo-assets',destination));
 for(const [path,html]of seoPages){
  const target=resolve(out,'.'+path,'index.html');await mkdir(dirname(target),{recursive:true});

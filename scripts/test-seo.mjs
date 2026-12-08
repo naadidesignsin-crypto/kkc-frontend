@@ -48,7 +48,7 @@ const home=await readFile(resolve(out,'index.html'),'utf8');
 assert.match(home,/<link rel="canonical" href="https:\/\/kkcorg.com\/"/);
 assert.match(home,/<h1>KKC/);
 assert.ok(!home.includes('<div id="root"></div>'));
-assert.ok(home.includes('Vijaya Lakshmi Villa')&&home.includes('Dasa Hanuman and Durga Devi Temple'));
+assert.ok(home.includes('Margashirsha Masam 2026')&&home.includes('register=margashira-2026')&&home.includes('seo-assets/margashira-2026.jpg'));
 assert.match(await readFile(resolve(out,'robots.txt'),'utf8'),/Sitemap: https:\/\/kkcorg.com\/sitemap.xml/);
 const ctx=vm.createContext({});vm.runInContext(await readFile(resolve(root,'integrations/google-forms-setup.gs'),'utf8'),ctx);
 assert.deepEqual(Array.from(ctx.kkcDakshinaOptions_(),s=>s.amount),facts.sevas.map(s=>s.amount));

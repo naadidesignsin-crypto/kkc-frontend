@@ -1,5 +1,4 @@
 import { findAstrologyTopic } from './astrologyTopics';
-import facts from './seoEvents.json';
 export interface ChatbotFaq {
   id: string;
   question: string;
@@ -21,7 +20,7 @@ export const chatbotFaqs: ChatbotFaq[] = [
     id: "how-to-donate",
     question: "How can I donate?",
     answer:
-      "For Karthika Masam Seva, use the registration form and its payment QR. For astrology, choose the INR 999 / 10-minute or INR 1,500 / 20-minute call in Astrology Services. KKC verifies payments manually.",
+      "For Margashirsha Masam Seva, use the registration form and its payment QR. For astrology, choose the INR 999 / 10-minute or INR 1,500 / 20-minute call in Astrology Services. KKC verifies payments manually.",
     category: "Donation",
     keywords: ["donate", "donation", "payment", "seva", "amount", "razorpay"],
   },
@@ -37,7 +36,7 @@ export const chatbotFaqs: ChatbotFaq[] = [
     id: "upcoming-events",
     question: "Where can I see upcoming events?",
     answer:
-      "Karthika Masam 2026: 16 November–8 December. " + facts.programmes.map(programme => programme.description).join(" "),
+      "Margashirsha Masam 2026 – Sri Lakshmi Narayana Aradhana: Purusha Suktam, Sri Suktam and Srinivasa Vidya parayanams for the removal of difficulties and for all auspiciousness. Register in the Events section, call +91 63020 38162 or message Instagram @Events_kkc.",
     category: "Events",
     keywords: ["events", "upcoming", "program", "schedule", "event"],
   },
@@ -68,7 +67,7 @@ export function findFaqAnswer(message: string): ChatbotFaq {
     return chatbotFaqs.find(faq => faq.id === "astrology-consultation")!;
   }
 
-  if (/event|homam|lingarchana|karthika|karthik|venue|schedule|కార్తీక|హోమ|లింగార్చన/.test(normalized)) {
+  if (/event|homam|lingarchana|karthika|karthik|margashir|margasir|lakshmi|narayana|suktam|venue|schedule|కార్తీక|మార్గశ|లక్ష్మీ|సూక్త|హోమ|లింగార్చన/.test(normalized)) {
     return chatbotFaqs.find(faq => faq.id === "upcoming-events")!;
   }
 

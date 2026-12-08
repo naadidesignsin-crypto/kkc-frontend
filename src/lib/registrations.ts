@@ -37,7 +37,7 @@ export async function createRegistrationWorkbook(rows: Registration[]) {
   const { default: ExcelJS } = await import('exceljs');
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'KKC';
-  const sheet = workbook.addWorksheet('Karthika Masam', { views: [{ state: 'frozen', ySplit: 1 }] });
+  const sheet = workbook.addWorksheet('Margashirsha Masam', { views: [{ state: 'frozen', ySplit: 1 }] });
   sheet.columns = [
     { header: 'Registration ID', key: 'id', width: 40 },
     { header: 'Event', key: 'eventName', width: 24 },
