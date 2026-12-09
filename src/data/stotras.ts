@@ -18,14 +18,6 @@ export const stotras: Stotram[] = [
     pages: 2,
   },
   {
-    id: 'sri-lakshmi-ashtottara-shatanama-stotram',
-    title: 'శ్రీ లక్ష్మీ అష్టోత్తర శతనామ స్తోత్రం',
-    englishTitle: 'Sri Lakshmi Ashtottara Shatanama Stotram',
-    description: 'శ్రీ మహాలక్ష్మీ అనుగ్రహం కోసం నిత్య పారాయణ • 14 శ్లోకాలు',
-    pdf: '/stotras/sri-lakshmi-ashtottara-shatanama-stotram.pdf',
-    pages: 2,
-  },
-  {
     id: 'sri-subrahmanya-ashtottara-shatanamavali',
     title: 'శ్రీ సుబ్రహ్మణ్య అష్టోత్తర శతనామావళిః',
     englishTitle: 'Sri Subrahmanya Ashtottara Shatanamavali',
