@@ -10,6 +10,14 @@ export type Stotram = {
 
 export const stotras: Stotram[] = [
   {
+    id: 'sri-mahalakshmi-ashtakam',
+    title: 'శ్రీ మహాలక్ష్మీ అష్టకం',
+    englishTitle: 'Sri Mahalakshmi Ashtakam',
+    description: 'ఇంద్రకృతం • మార్గశిర గురువారం నుండి రోజుకు 3 సార్లు • 8 శ్లోకాలు + ఫలశ్రుతి',
+    pdf: '/stotras/sri-mahalakshmi-ashtakam.pdf',
+    pages: 2,
+  },
+  {
     id: 'sri-lakshmi-ashtottara-shatanama-stotram',
     title: 'శ్రీ లక్ష్మీ అష్టోత్తర శతనామ స్తోత్రం',
     englishTitle: 'Sri Lakshmi Ashtottara Shatanama Stotram',
